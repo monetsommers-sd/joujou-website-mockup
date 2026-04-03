@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JouJou | San Francisco</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2D4F4F;
+    --deep-green: #1E3A3A;
+    --sage: #8B9E8B;
+    --sage-light: #B5C4A8;
+    --cream: #F5F0E8;
+    --cream-warm: #EDE6D8;
+    --mauve: #B8A0B0;
+    --mauve-dark: #8E7082;
+    --burgundy: #8B3A3A;
+    --burgundy-light: #A85555;
+    --gold: #C9A84C;
+    --gold-light: #D4B96A;
+    --marble-pink: #D4B5A8;
+    --charcoal: #2A2A2A;
+    --off-white: #FAF8F4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--charcoal); background: var(--off-white); overflow-x: hidden; }
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1.2rem 3rem; display: flex; justify-content: space-between; align-items: center; transition: background 0.4s, backdrop-filter 0.4s; }
+  nav.scrolled { background: rgba(30, 58, 58, 0.92); backdrop-filter: blur(12px); }
+  nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; font-style: italic; color: var(--cream); letter-spacing: 0.04em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 2.4rem; }
+  nav ul li a { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream); text-decoration: none; opacity: 0.85; transition: opacity 0.3s; }
+  nav ul li a:hover { opacity: 1; }
+  .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--deep-green); }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(45, 79, 79, 0.6) 0%, transparent 70%), radial-gradient(ellipse at 70% 30%, rgba(139, 158, 139, 0.15) 0%, transparent 60%), linear-gradient(180deg, var(--deep-green) 0%, var(--teal) 50%, #2A4A42 100%); }
+  .hero-stripes { position: absolute; inset: 0; opacity: 0.04; background: repeating-linear-gradient(90deg, var(--cream) 0px, var(--cream) 40px, transparent 40px, transparent 80px); }
+  .pendants { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 120px; }
+  .pendant { width: 2px; background: linear-gradient(to bottom, var(--gold) 0%, var(--gold-light) 100%); opacity: 0.3; }
+  .pendant:nth-child(1) { height: 180px; }
+  .pendant:nth-child(2) { height: 140px; }
+  .pendant:nth-child(3) { height: 200px; }
+  .pendant:nth-child(4) { height: 160px; }
+  .pendant:nth-child(5) { height: 190px; }
+  .pendant::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 30px; border-radius: 0 0 50% 50%; background: linear-gradient(to bottom, var(--gold) 0%, #B8922E 100%); opacity: 0.5; }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+  .hero-logo { font-family: 'Cormorant Garamond', serif; font-size: clamp(5rem, 12vw, 10rem); font-weight: 300; font-style: italic; color: var(--cream); line-height: 0.9; letter-spacing: 0.02em; margin-bottom: 2rem; text-shadow: 0 2px 40px rgba(0,0,0,0.2); }
+  .hero-tagline { font-family: 'Libre Caslon Text', serif; font-size: clamp(0.9rem, 1.6vw, 1.15rem); font-weight: 400; font-style: italic; color: var(--sage-light); letter-spacing: 0.06em; margin-bottom: 3rem; opacity: 0.9; }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 2rem; opacity: 0.5; }
+  .hero-details { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); opacity: 0.6; }
+  .hero-scroll { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); z-index: 2; }
+  .hero-scroll span { display: block; width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold-light), transparent); margin: 0 auto; animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 0.7; transform: scaleY(1.2); } }
+  .stripe-divider { height: 20px; background: repeating-linear-gradient(90deg, var(--sage) 0px, var(--sage) 20px, var(--cream) 20px, var(--cream) 40px); opacity: 0.4; }
+  .intro { padding: 8rem 2rem; text-align: center; background: var(--cream); position: relative; overflow: hidden; }
+  .intro::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 80%, rgba(184, 160, 176, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(139, 158, 139, 0.06) 0%, transparent 50%); }
+  .intro-inner { position: relative; max-width: 680px; margin: 0 auto; }
+  .section-label { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mauve-dark); margin-bottom: 2rem; }
+  .intro h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.35; color: var(--deep-green); margin-bottom: 2rem; }
+  .intro p { font-family: 'Libre Caslon Text', serif; font-size: 1rem; line-height: 1.9; color: #5A5A5A; font-style: italic; }
+  .gold-rule { width: 40px; height: 1px; background: var(--gold); margin: 2.5rem auto; }
+  .toile-section { padding: 6rem 2rem; background: var(--cream-warm); position: relative; overflow: hidden; }
+  .toile-section::before { content: ''; position: absolute; inset: 0; opacity: 0.035; background-image: radial-gradient(circle at 15% 25%, var(--burgundy) 1px, transparent 1px), radial-gradient(circle at 85% 75%, var(--burgundy) 1px, transparent 1px), radial-gradient(circle at 50% 50%, var(--burgundy) 0.5px, transparent 0.5px); background-size: 80px 80px, 80px 80px, 40px 40px; }
+  .toile-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .toile-text { position: relative; }
+  .toile-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--deep-green); margin-bottom: 1.5rem; }
+  .toile-text p { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; line-height: 1.85; color: #666; margin-bottom: 1.5rem; }
+  .frame-container { position: relative; display: flex; justify-content: center; align-items: center; }
+  .ornate-frame { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4/3; border: 3px solid var(--gold); border-radius: 2px; padding: 12px; background: linear-gradient(135deg, #D4B96A 0%, #C9A84C 30%, #B8922E 60%, #D4B96A 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 8px 40px rgba(0,0,0,0.15), 0 2px 10px rgba(0,0,0,0.1); }
+  .frame-inner { width: 100%; height: 100%; background: var(--deep-green); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
+  .frame-inner .frame-text { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.5; }
+  .frame-inner .frame-subtext { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-light); margin-top: 1rem; opacity: 0.7; }
+  .menus { padding: 7rem 2rem; background: var(--deep-green); text-align: center; position: relative; }
+  .menus::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(139, 158, 139, 0.03) 0px, rgba(139, 158, 139, 0.03) 30px, transparent 30px, transparent 60px); }
+  .menus .section-label { color: var(--mauve); }
+  .menus h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--cream); margin-bottom: 3.5rem; position: relative; }
+  .menu-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto; position: relative; }
+  .menu-card { background: rgba(245, 240, 232, 0.04); border: 1px solid rgba(201, 168, 76, 0.2); padding: 3rem 2rem; transition: all 0.4s ease; cursor: pointer; text-decoration: none; display: block; }
+  .menu-card:hover { background: rgba(245, 240, 232, 0.08); border-color: rgba(201, 168, 76, 0.4); transform: translateY(-4px); }
+  .menu-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--cream); margin-bottom: 0.8rem; }
+  .menu-card p { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--sage-light); line-height: 1.6; opacity: 0.7; }
+  .menu-card .card-arrow { display: inline-block; margin-top: 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); opacity: 0; transition: opacity 0.3s, transform 0.3s; transform: translateY(4px); }
+  .menu-card:hover .card-arrow { opacity: 1; transform: translateY(0); }
+  .marble-divider { height: 8px; background: linear-gradient(90deg, var(--marble-pink) 0%, #E8CFC4 20%, #C9A090 35%, #D4B5A8 50%, #E2C8BC 65%, #C4A095 80%, var(--marble-pink) 100%); opacity: 0.6; }
+  .visit { padding: 7rem 2rem; background: var(--cream); position: relative; }
+  .visit-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 4rem; align-items: start; }
+  .visit-divider { background: var(--gold); opacity: 0.3; align-self: stretch; }
+  .visit-block { text-align: center; }
+  .visit-block .section-label { margin-bottom: 1.5rem; }
+  .visit-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--deep-green); margin-bottom: 1.5rem; }
+  .visit-block p, .visit-block address { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 2; color: #666; font-style: normal; }
+  .visit-block .hours-highlight { display: inline-block; margin-top: 1rem; padding: 0.6rem 1.6rem; border: 1px solid rgba(201, 168, 76, 0.3); font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+  .reservations { padding: 8rem 2rem; background: var(--teal); text-align: center; position: relative; overflow: hidden; }
+  .reservations::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 60%); }
+  .reservations h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 300; font-style: italic; color: var(--cream); margin-bottom: 1.5rem; position: relative; }
+  .reservations p { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--sage-light); margin-bottom: 3rem; opacity: 0.8; position: relative; }
+  .btn-reserve { display: inline-block; padding: 1rem 3.5rem; border: 1px solid var(--gold); background: transparent; color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.4s ease; position: relative; }
+  .btn-reserve:hover { background: var(--gold); color: var(--deep-green); }
+  footer { padding: 3rem 2rem; background: var(--charcoal); text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-style: italic; font-weight: 300; color: var(--cream); opacity: 0.4; margin-bottom: 1.5rem; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+  .footer-links a { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); text-decoration: none; opacity: 0.35; transition: opacity 0.3s; }
+  .footer-links a:hover { opacity: 0.7; }
+  .footer-address { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--cream); opacity: 0.25; font-style: normal; }
+  @media (max-width: 768px) { nav ul { display: none; } .toile-inner { grid-template-columns: 1fr; gap: 2.5rem; } .menu-cards { grid-template-columns: 1fr; max-width: 400px; } .visit-inner { grid-template-columns: 1fr; gap: 3rem; } .visit-divider { display: none; } .pendants { gap: 60px; } }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="#" class="logo">jou jou</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menus">Menus</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#reservations">Reservations</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripes"></div>
+  <div class="pendants"><div class="pendant"></div><div class="pendant"></div><div class="pendant"></div><div class="pendant"></div><div class="pendant"></div></div>
+  <div class="hero-content">
+    <h1 class="hero-logo">jou jou</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">A place to eat, drink, and let the evening unfold.</p>
+    <p class="hero-details">65 Division Street, San Francisco</p>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+<div class="stripe-divider"></div>
+<section class="intro" id="about">
+  <div class="intro-inner fade-up">
+    <p class="section-label">The Room</p>
+    <h2>Grand yet unpretentious, lively and indulgent, and meant to be enjoyed together.</h2>
+    <div class="gold-rule"></div>
+    <p>After years of imagining, building, tasting, and refining, JouJou welcomes you into the dining room. A homage to an era when great restaurants promised a proper night out.</p>
+  </div>
+</section>
+<section class="toile-section">
+  <div class="toile-inner">
+    <div class="toile-text fade-up">
+      <p class="section-label">The Experience</p>
+      <h3>Where the evening begins</h3>
+      <p>The bar opens at 4pm for drinks, oysters from the raw bar, and pommes frites. The dining room and full kitchen open at 5pm.</p>
+      <p>Whether you come for a glass of wine at the bar or settle in for a full evening, JouJou is designed to make you linger.</p>
+    </div>
+    <div class="frame-container fade-up">
+      <div class="ornate-frame">
+        <div class="frame-inner">
+          <div class="frame-text">The raw bar is iced,<br>the dining room is ready.</div>
+          <div class="frame-subtext">Your table awaits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="menus" id="menus">
+  <p class="section-label fade-up">Explore</p>
+  <h2 class="fade-up">The Menus</h2>
+  <div class="menu-cards">
+    <a class="menu-card fade-up" href="#"><h4>Dinner</h4><p>Seasonal dishes rooted in French tradition, made for sharing and savoring.</p><span class="card-arrow">View Menu &rarr;</span></a>
+    <a class="menu-card fade-up" href="#"><h4>Raw Bar</h4><p>Oysters, crudo, and cold preparations. Fresh, bright, and made to start the night.</p><span class="card-arrow">View Menu &rarr;</span></a>
+    <a class="menu-card fade-up" href="#"><h4>Beverages</h4><p>Wine, cocktails, and aperitifs curated to complement the dining room.</p><span class="card-arrow">View Menu &rarr;</span></a>
+  </div>
+</section>
+<div class="marble-divider"></div>
+<section class="visit" id="visit">
+  <div class="visit-inner">
+    <div class="visit-block fade-up">
+      <p class="section-label">Hours</p>
+      <h3>When to Join Us</h3>
+      <p>Open Tuesday through Sunday<br>Bar opens at 4pm<br>Dining room &amp; kitchen at 5pm<br>Last seating at 10pm<br>Sundays last seating at 9pm</p>
+      <div class="hours-highlight">Walk-ins always welcome</div>
+    </div>
+    <div class="visit-divider"></div>
+    <div class="visit-block fade-up">
+      <p class="section-label">Location</p>
+      <h3>Find Us</h3>
+      <address>65 Division Street<br>San Francisco, CA</address>
+      <p style="margin-top: 1.5rem;"><a href="https://www.instagram.com/sfjoujou/" style="color: var(--teal); text-decoration: none; font-size: 0.85rem;">@sfjoujou</a></p>
+      <p><a href="mailto:ouioui@joujousf.com" style="color: var(--teal); text-decoration: none; font-size: 0.85rem;">ouioui@joujousf.com</a></p>
+    </div>
+  </div>
+</section>
+<section class="reservations" id="reservations">
+  <h2 class="fade-up">Reserve Your Evening</h2>
+  <p class="fade-up">We also keep plenty of room for walk-ins.</p>
+  <a href="#" class="btn-reserve fade-up">Make a Reservation</a>
+</section>
+<footer>
+  <div class="footer-logo">jou jou</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a><a href="#">Menus</a><a href="#">Reservations</a><a href="#">Contact</a>
+  </div>
+  <address class="footer-address">65 Division Street, San Francisco</address>
+</footer>
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80); });
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
